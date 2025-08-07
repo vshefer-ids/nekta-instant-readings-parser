@@ -1,0 +1,55 @@
+# mkdocs.yml
+
+# --- Общая информация о сайте ---
+site_name: Nekta Parser
+site_description: Документация к сервису сбора данных с API Некта
+site_author: Viktor Shefer
+
+# --- Тема оформления ---
+theme:
+  name: material
+  language: ru
+  palette:
+    # Настройка переключателя светлой и темной темы
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Переключиться на темную тему
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Переключиться на светлую тему
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - content.tabs.link
+    - content.code.copy
+
+# --- Расширения для Markdown ---
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - admonition
+
+# --- Плагины ---
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+
+# --- Структура навигации сайта ---
+nav:
+  - 'Обзор': 'index.md'
+  - 'Справка по коду':
+    - 'Главный модуль': 'reference/main.md'
+    - 'Конфигурация': 'reference/config.md'
+    - 'Логирование': 'reference/logger.md'
+    - 'Клиент API': 'reference/auth_client.md'
+    - 'Извлечение данных': 'reference/metrics_extractor.md'
+    - 'Запись в БД': 'reference/db_writer.md'
+    - 'Обработка данных': 'reference/data_processor.md'
